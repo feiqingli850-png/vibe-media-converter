@@ -1,0 +1,205 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <text class="brand">Vibe 媒体转换</text>
+      <text class="subtitle">图片与视频格式转换小程序</text>
+    </view>
+    <view class="topbar-actions">
+      <view class="quota">{{paymentMode === 'dev' ? '调试套餐' : '正式计费'}}</view>
+      <view wx:if="{{showChecklistEntry}}" class="checklist-entry" bindtap="openChecklist">发布清单</view>
+    </view>
+  </view>
+
+  <view class="account-card">
+    <view class="account-main">
+      <view>
+        <view class="account-title">{{paymentMode === 'dev' ? '开发模式' : (account.hasMembership ? 'Pro 会员已生效' : '今日可用次数')}}</view>
+        <view class="account-total">{{paymentMode === 'dev' || account.hasMembership ? '不限次' : account.totalCredits}}</view>
+        <view class="account-sub">{{paymentMode === 'dev' ? '当前测试不扣次数' : (account.hasMembership ? ('有效期至 ' + account.membershipExpiryLabel) : usageModeLabel)}}</view>
+      </view>
+      <button wx:if="{{paymentMode !== 'dev'}}" class="account-action" bindtap="openPlans">{{account.hasMembership ? '续费会员' : '购买套餐'}}</button>
+    </view>
+    <view class="quota-grid">
+      <view class="quota-item">
+        <text class="quota-key">免费</text>
+        <text class="quota-value">{{account.freeRemainingLabel}}</text>
+      </view>
+      <view class="quota-item">
+        <text class="quota-key">广告</text>
+        <text class="quota-value">{{account.rewardRemainingLabel}}</text>
+      </view>
+      <view class="quota-item">
+        <text class="quota-key">次数包</text>
+        <text class="quota-value">{{account.packageCreditsLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-head">
+      <text class="summary-title">转换摘要</text>
+      <text class="summary-status">{{usageModeLabel}}</text>
+    </view>
+    <view class="summary-tags">
+      <text wx:for="{{processTags}}" wx:key="*this" class="summary-tag">{{item}}</text>
+    </view>
+    <view wx:if="{{mediaNotice}}" class="summary-notice">{{mediaNotice}}</view>
+    <view class="summary-help">{{submitHelpText}}</view>
+  </view>
+
+  <view class="uploader" bindtap="chooseMedia">
+    <block wx:if="{{mediaPath}}">
+      <image wx:if="{{mediaType === 'image'}}" class="preview" src="{{mediaPath}}" mode="aspectFit"></image>
+      <video wx:else class="preview" src="{{mediaPath}}" controls object-fit="contain"></video>
+      <view class="media-chip">{{mediaType === 'video' ? '视频' : '图片'}} {{sourceFormat}}</view>
+    </block>
+    <block wx:else>
+      <view class="upload-icon">+</view>
+      <view class="upload-title">上传图片或视频</view>
+      <view class="upload-meta">图片：JPG/PNG/WEBP/HEIC；视频：MP4/MOV/WEBM</view>
+    </block>
+  </view>
+
+  <view class="panel">
+    <view class="section-head">
+      <text>目标格式</text>
+      <text class="section-tip">{{mediaType === 'video' ? '选择导出视频封装格式' : '选择导出图片格式'}}</text>
+    </view>
+
+    <view wx:if="{{mediaType !== 'video'}}" class="format-grid">
+      <button
+        wx:for="{{imageFormats}}"
+        wx:key="value"
+        class="format-btn {{targetImageFormat === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectImageFormat"
+      >
+        <text class="format-label">{{item.label}}</text>
+        <text class="format-desc">{{item.desc}}</text>
+      </button>
+    </view>
+
+    <view wx:else class="format-grid">
+      <button
+        wx:for="{{videoFormats}}"
+        wx:key="value"
+        class="format-btn {{targetVideoFormat === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectVideoFormat"
+      >
+        <text class="format-label">{{item.label}}</text>
+        <text class="format-desc">{{item.desc}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-head">
+      <text>转换参数</text>
+      <text class="section-tip">质量越高，文件通常越大</text>
+    </view>
+
+    <view class="setting-row">
+      <text class="setting-label">质量</text>
+      <text class="setting-value">{{quality}}</text>
+    </view>
+    <slider min="40" max="100" step="1" value="{{quality}}" activeColor="#111827" backgroundColor="#d7dce3" bindchange="onQualityChange" />
+
+    <view wx:if="{{mediaType === 'video'}}" class="resolution-grid">
+      <button
+        wx:for="{{resolutionOptions}}"
+        wx:key="value"
+        class="resolution-btn {{resolution === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectResolution"
+      >
+        {{item.label}}
+      </button>
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <view class="switch-title">清理元数据</view>
+        <view class="switch-desc">导出时尽量移除 EXIF 等附加信息</view>
+      </view>
+      <switch checked="{{stripMetadata}}" color="#111827" bindchange="toggleStripMetadata" />
+    </view>
+
+    <view wx:if="{{mediaType === 'video'}}" class="switch-row">
+      <view>
+        <view class="switch-title">去除音轨</view>
+        <view class="switch-desc">适合生成静音素材或背景循环片段</view>
+      </view>
+      <switch checked="{{removeAudio}}" color="#111827" bindchange="toggleRemoveAudio" />
+    </view>
+  </view>
+
+  <label class="consent">
+    <checkbox checked="{{authorizedOnly}}" bindtap="toggleAuthorizedOnly" color="#111827" />
+    <text>我确认上传内容为本人拥有或已获授权处理的素材</text>
+  </label>
+
+  <button class="primary {{(!canSubmit || submitting || adLoading) ? 'primary-disabled' : ''}}" loading="{{submitting || adLoading}}" disabled="{{!canSubmit || submitting || adLoading}}" bindtap="submitTask">
+    {{submitting || adLoading ? '转换中...' : usageModeLabel}}
+  </button>
+
+  <view class="footnote">{{paymentMode === 'dev' ? '当前为开发调试模式，转换时不会扣减次数，也不会强制弹出购买套餐。' : '默认每天 1 次免费，免费次数用完后优先消耗次数包；无次数包时可通过激励视频再解锁 1 次。'}}</view>
+  <view class="legal-links">
+    <text class="legal-link" bindtap="openAbout">服务说明</text>
+    <text class="legal-divider">|</text>
+    <text class="legal-link" bindtap="openPrivacy">隐私说明</text>
+    <text class="legal-divider">|</text>
+    <text class="legal-link" bindtap="openTerms">用户协议</text>
+  </view>
+
+  <view wx:if="{{showPlans}}" class="sheet-mask" bindtap="closePlans"></view>
+  <view wx:if="{{showPlans}}" class="sheet">
+    <view class="sheet-head">
+      <view>
+        <view class="sheet-title">购买转换权益</view>
+        <view class="sheet-sub">{{paymentMode === 'dev' ? '当前为调试模式，点击后直接发放权益' : '正式版请接入微信支付下单云函数'}}</view>
+      </view>
+      <view class="sheet-close" bindtap="closePlans">关闭</view>
+    </view>
+
+    <view class="plan-list">
+      <view wx:for="{{plans}}" wx:key="id" class="plan-card">
+        <view class="plan-row">
+          <view>
+            <view class="plan-title">{{item.title}}</view>
+            <view class="plan-summary">{{item.summary}}</view>
+          </view>
+          <view class="plan-badge">{{item.badge}}</view>
+        </view>
+        <view class="plan-footer">
+          <text class="plan-price">{{item.priceLabel}}</text>
+          <button class="plan-btn" loading="{{purchaseLoading}}" data-plan-id="{{item.id}}" bindtap="handlePurchase">立即开通</button>
+        </view>
+        <view class="plan-meta">{{item.benefitType === 'membership' ? '会员期内转换不限次，适合持续处理运营素材。' : '次数包适合低频和临时运营场景，转换成功后才消耗次数。'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showChecklist}}" class="sheet-mask" bindtap="closeChecklist"></view>
+  <view wx:if="{{showChecklist}}" class="sheet">
+    <view class="sheet-head">
+      <view>
+        <view class="sheet-title">发布检查清单</view>
+        <view class="sheet-sub">这份清单对应你当前项目的真实状态，方便开源和提审前逐项确认。</view>
+      </view>
+      <view class="sheet-close" bindtap="closeChecklist">关闭</view>
+    </view>
+
+    <view class="checklist-list">
+      <view wx:for="{{releaseChecklist}}" wx:key="key" class="checklist-card">
+        <view class="checklist-row">
+          <view class="checkmark {{item.done ? 'checkmark-done' : 'checkmark-pending'}}">{{item.done ? '已就绪' : '待完成'}}</view>
+          <view class="checklist-copy">
+            <view class="checklist-title">{{item.title}}</view>
+            <view class="checklist-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

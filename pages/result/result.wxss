@@ -1,0 +1,163 @@
+.page {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.status {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.badge {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-size: 26rpx;
+  line-height: 92rpx;
+  text-align: center;
+  font-weight: 650;
+  flex: none;
+}
+
+.badge-success {
+  background: #16a34a;
+}
+
+.badge-warn {
+  background: #d97706;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.desc {
+  margin-top: 8rpx;
+  color: #64748b;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+
+.compare {
+  display: grid;
+  gap: 22rpx;
+  margin-top: 24rpx;
+}
+
+.process-card {
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.process-title {
+  font-size: 26rpx;
+  font-weight: 650;
+  color: #111827;
+}
+
+.process-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.process-tag {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 22rpx;
+}
+
+.process-note {
+  margin-top: 16rpx;
+  color: #64748b;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.quota-card {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  background: #111827;
+  color: #fff;
+}
+
+.quota-title {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.quota-value {
+  margin-top: 10rpx;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.quota-desc {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.media-card {
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.media-title {
+  margin-bottom: 14rpx;
+  color: #334155;
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.media {
+  width: 100%;
+  height: 420rpx;
+  border-radius: 8rpx;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.primary,
+.secondary {
+  height: 92rpx;
+  margin-top: 24rpx;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  font-weight: 650;
+  line-height: 92rpx;
+}
+
+.primary {
+  background: #111827;
+  color: #fff;
+}
+
+.secondary {
+  border: 1rpx solid #d7dce3;
+  background: #fff;
+  color: #111827;
+}
+
+.ghost {
+  margin-top: 16rpx;
+}

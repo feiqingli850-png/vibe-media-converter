@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">{{appProfile.serviceName}}</view>
+    <view class="hero-desc">{{appProfile.serviceSummary}}</view>
+  </view>
+
+  <view wx:if="{{pendingProfileItems.length}}" class="notice-card">
+    <view class="section-title">待补真实信息</view>
+    <view class="section-text">当前这些字段还是占位内容：{{pendingProfileItems.join('、')}}。请到 `utils/config.js` 里替换成真实主体信息后再提审。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">当前开放范围</view>
+    <view class="section-text">当前版本主要支持图片格式转换、视频格式转换、压缩质量调整、结果保存到相册。{{videoEnabled ? '首页已开放视频入口，部署时请确认 FFmpeg 依赖可用。' : '首页暂不开放视频入口。'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">当前运营状态</view>
+    <view class="section-text">广告状态：{{adReady ? '已配置广告位' : '未配置广告位'}}&#10;支付状态：{{payReady ? '已切到正式支付态' : (paymentMode === 'dev' ? '当前为开发调试态' : '已切正式态，但支付仍未完成')}}&#10;主体名称：{{appProfile.operatorName}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">使用建议</view>
+    <view class="section-text">照片类素材优先导出 JPG 或 WEBP；透明图优先导出 PNG；公开视频素材优先导出 MP4；需要网页分发时可尝试 WEBM。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">联系方式</view>
+    <view class="section-text">联系邮箱：{{appProfile.contactEmail}}&#10;服务联系方式：{{appProfile.supportContact}}</view>
+  </view>
+</view>

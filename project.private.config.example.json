@@ -1,0 +1,6 @@
+{
+  "appid": "your-wechat-mini-program-appid",
+  "setting": {
+    "compileHotReLoad": true
+  }
+}

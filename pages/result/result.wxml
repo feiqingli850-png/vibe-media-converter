@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="status">
+    <view class="badge {{badgeClass}}">{{badgeText}}</view>
+    <view>
+      <view class="title">{{titleText}}</view>
+      <view class="desc">{{result.note || '请预览转换后的素材，确认无误后保存。'}}</view>
+    </view>
+  </view>
+
+  <view class="quota-card">
+    <view class="quota-title">{{account.hasMembership ? '会员状态' : '剩余可用次数'}}</view>
+    <view class="quota-value">{{account.hasMembership ? '不限次' : account.totalCredits}}</view>
+    <view class="quota-desc">{{account.hasMembership ? ('有效期至 ' + account.membershipExpiryLabel) : '回到首页可继续购买次数包或月卡'}}</view>
+  </view>
+
+  <view class="compare">
+    <view class="process-card">
+      <view class="process-title">本次转换记录</view>
+      <view class="process-tags">
+        <text wx:if="{{processSummary.sourceFormat}}" class="process-tag">{{processSummary.sourceFormat}}</text>
+        <text wx:if="{{processSummary.targetFormat}}" class="process-tag">导出 {{processSummary.targetFormat}}</text>
+        <text wx:if="{{processSummary.quality}}" class="process-tag">质量 {{processSummary.quality}}</text>
+        <text wx:if="{{processSummary.resolution}}" class="process-tag">{{processSummary.resolution === 'original' ? '原分辨率' : processSummary.resolution}}</text>
+        <text wx:if="{{processSummary.stripMetadata}}" class="process-tag">清理元数据</text>
+        <text wx:if="{{processSummary.removeAudio}}" class="process-tag">去除音轨</text>
+      </view>
+      <view class="process-note">如果结果体积仍偏大，回到首页降低质量或改成 WEBP / AVIF 这类压缩率更高的格式。</view>
+    </view>
+
+    <view class="media-card">
+      <view class="media-title">源文件</view>
+      <image wx:if="{{result.resultType === 'image'}}" class="media" src="{{result.originalUrl}}" mode="aspectFit"></image>
+      <video wx:else class="media" src="{{result.originalUrl}}" controls object-fit="contain"></video>
+    </view>
+
+    <view class="media-card">
+      <view class="media-title">转换后</view>
+      <image wx:if="{{result.resultType === 'image'}}" class="media" src="{{result.resultUrl}}" mode="aspectFit"></image>
+      <video wx:else class="media" src="{{result.resultUrl}}" controls object-fit="contain"></video>
+    </view>
+  </view>
+
+  <button class="primary" bindtap="saveResult">保存到相册</button>
+  <button class="secondary" bindtap="retryWithRefine">调整参数</button>
+  <button class="secondary ghost" bindtap="goBack">再处理一个</button>
+</view>

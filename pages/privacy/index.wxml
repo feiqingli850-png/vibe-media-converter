@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">隐私说明</view>
+    <view class="hero-desc">{{appProfile.serviceName}} 用于说明媒体上传、格式转换、结果保存和基础日志的使用方式。正式上线前请补齐主体名称与联系方式。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">1. 我们处理的信息</view>
+    <view class="section-text">为了提供图片和视频格式转换服务，我们会处理你主动上传的媒体素材、转换结果文件，以及必要的基础日志信息，用于完成处理任务和排查异常。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">2. 信息的使用目的</view>
+    <view class="section-text">这些信息仅用于完成媒体格式转换、生成结果文件、支持保存到相册，以及保障服务稳定运行，不会用于与你授权无关的用途。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">3. 云服务与第三方处理</view>
+    <view class="section-text">当前版本会使用微信云开发云函数完成上传、转码和短期结果存储。图片转换依赖 Sharp，视频转换依赖 FFmpeg。上传内容仅用于当前处理任务。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">4. 存储与删除</view>
+    <view class="section-text">原始素材与结果文件建议仅做短期保存。正式上线时建议为结果文件配置自动过期策略，减少不必要的数据留存。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">5. 用户责任</view>
+    <view class="section-text">你应保证上传素材为本人拥有版权、肖像权或已获得合法授权处理的内容，不得使用本服务处理违法违规或侵权内容。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">6. 联系方式</view>
+    <view class="section-text">运营主体：{{appProfile.operatorName}}&#10;联系邮箱：{{appProfile.contactEmail}}&#10;服务联系方式：{{appProfile.supportContact}}&#10;生效日期：{{appProfile.privacyEffectiveDate}}</view>
+  </view>
+</view>
