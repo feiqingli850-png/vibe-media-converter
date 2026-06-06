@@ -4,6 +4,14 @@ Open-source WeChat Mini Program for image and video format conversion.
 
 Vibe Media Converter lets users upload authorized media, choose an output format, tune quality settings, and save the converted result back to their album. It is designed as a small, practical OSS project for creators, operators, and mini-program developers who need a reusable media conversion workflow.
 
+## UI Preview
+
+These lightweight previews show the current mini-program workflow. Replace them with real WeChat DevTools screenshots after deploying your own AppID.
+
+| Convert media | Review result |
+| --- | --- |
+| ![Home screen preview](docs/assets/home-preview.svg) | ![Result screen preview](docs/assets/result-preview.svg) |
+
 ## Features
 
 - Image conversion: JPG, PNG, WEBP, AVIF
